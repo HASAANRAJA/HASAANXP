@@ -43,10 +43,10 @@ export function Header({ youtubeUrl, onOpenStudio }: HeaderProps) {
             Videos
           </a>
           <a
-            href="#about"
+            href="#specs"
             className="transition-colors duration-150 hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0"
           >
-            About
+            Specs
           </a>
           <a
             href="#support"
@@ -103,11 +103,11 @@ export function Header({ youtubeUrl, onOpenStudio }: HeaderProps) {
               Videos
             </a>
             <a
-              href="#about"
+              href="#specs"
               onClick={() => closeAndRun()}
               className="py-2 transition hover:text-white"
             >
-              About
+              Specs
             </a>
             <a
               href="#support"

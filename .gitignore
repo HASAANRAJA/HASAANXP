@@ -19,4 +19,4 @@ coverage/
 *.key
 *.p12
 *.jks
-
+public/assets/aistudio/DxDiag_*.txt

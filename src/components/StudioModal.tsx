@@ -525,22 +525,22 @@ export function StudioModal({
             </div>
           ) : (
             <>
-              {/* Starter pack banner when database has no live docs yet */}
-              {usingStarterData && (
-                <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-blue-400/25 bg-blue-500/10 p-4 sm:flex-row sm:items-center">
-                  <p className="text-sm text-blue-100">
-                    Your live database is currently empty. Save the starter PC gaming links & videos now so you can edit or delete any item.
-                  </p>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={handleSeedStarterPack}
-                    className="shrink-0 cursor-pointer rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#060B16] transition hover:bg-blue-100 disabled:opacity-60 whitespace-nowrap"
-                  >
-                    Save Starter Pack
-                  </button>
-                </div>
-              )}
+              {/* Starter pack banner / sync option */}
+              <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-blue-400/25 bg-blue-500/10 p-4 sm:flex-row sm:items-center">
+                <p className="text-sm text-blue-100">
+                  {usingStarterData
+                    ? 'Your live database is currently empty. Save the full HasaanXP link pack (including Visual C++, DirectX, GTA 4 Fix, Discord, and Instagram) now.'
+                    : 'Push the latest Visual C++, DirectX, GTA 4 Fix file, and channel videos into your live database without deleting custom links.'}
+                </p>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={handleSeedStarterPack}
+                  className="shrink-0 cursor-pointer rounded-xl bg-white px-4 py-2 text-xs font-semibold text-[#060B16] transition hover:bg-blue-100 disabled:opacity-60 whitespace-nowrap"
+                >
+                  {usingStarterData ? 'Save Starter Pack' : 'Sync Latest Links'}
+                </button>
+              </div>
 
               {/* Tabs */}
               <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-blue-200/12 pb-4">

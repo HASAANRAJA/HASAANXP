@@ -20,6 +20,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ResourcesSection } from './components/ResourcesSection';
+import { SetupSpecsSection } from './components/SetupSpecsSection';
 import { StudioModal, type StudioTab } from './components/StudioModal';
 import { SupportSection } from './components/SupportSection';
 import { VideosSection } from './components/VideosSection';
@@ -246,9 +247,15 @@ function AppContent() {
 
         <ResourcesSection resources={resources} loading={loading} />
 
-        <VideosSection videos={videos} youtubeUrl={settings.youtubeUrl} />
+        <VideosSection
+          videos={videos}
+          resources={resources}
+          youtubeUrl={settings.youtubeUrl}
+        />
 
         <AboutCreator settings={settings} />
+
+        <SetupSpecsSection />
 
         <SupportSection
           settings={settings}

@@ -24,7 +24,59 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   supportEmail: ADMIN_EMAIL,
 };
 
+export const GTA4_FIX_VIDEO_URL = 'https://www.youtube.com/watch?v=y9F9Wj-fTj4';
+export const GTA4_FIX_DRIVE_URL =
+  'https://drive.google.com/file/d/1UfGomQPqqqcq9KD5_WC5nPKuQv3da6ET/view?usp=drive_link';
+
 export const STARTER_RESOURCES: Omit<ResourceItem, 'ownerId' | 'createdAt' | 'updatedAt'>[] = [
+  {
+    id: 'gta4-fix-drive-file',
+    title: 'GTA 4 Launch Fix File (Google Drive)',
+    description: 'Exact fix file linked in the description of HasaanXP’s GTA 4 Complete Edition Not Launching Fix video.',
+    url: GTA4_FIX_DRIVE_URL,
+    category: 'Fixes & Patches',
+    platform: 'Windows',
+    videoTitle: 'GTA 4 Complete Edition Not Launching Fix',
+    videoUrl: GTA4_FIX_VIDEO_URL,
+    versionOrNote: 'Video File',
+    featured: true,
+  },
+  {
+    id: 'visual-cpp-latest',
+    title: 'Visual C++ Redistributable (Official)',
+    description: 'Latest supported Microsoft Visual C++ (x64 & x86) installers to fix VCRUNTIME140 and MSVCP140 missing DLL errors.',
+    url: 'https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist',
+    category: 'Drivers & Runtimes',
+    platform: 'Windows',
+    videoTitle: 'GTA 4 Complete Edition Not Launching Fix',
+    videoUrl: GTA4_FIX_VIDEO_URL,
+    versionOrNote: 'Microsoft Official',
+    featured: true,
+  },
+  {
+    id: 'visual-cpp-aio',
+    title: 'Visual C++ All-in-One Runtimes',
+    description: 'Complete bundle of Visual C++ 2005–2022 packages from TechPowerUp to resolve game startup and DLL crashes in one pass.',
+    url: 'https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/',
+    category: 'Drivers & Runtimes',
+    platform: 'Windows',
+    videoTitle: 'GTA 4 Complete Edition Not Launching Fix',
+    videoUrl: GTA4_FIX_VIDEO_URL,
+    versionOrNote: 'All-in-One Bundle',
+    featured: true,
+  },
+  {
+    id: 'directx-runtime',
+    title: 'DirectX End-User Runtime',
+    description: 'Official Microsoft DirectX web installer covering older d3dx9, xinput, and legacy libraries needed by classic PC games.',
+    url: 'https://www.microsoft.com/en-us/download/details.aspx?id=35',
+    category: 'Drivers & Runtimes',
+    platform: 'Windows',
+    videoTitle: 'GTA 4 Complete Edition Not Launching Fix',
+    videoUrl: GTA4_FIX_VIDEO_URL,
+    versionOrNote: 'Microsoft Official',
+    featured: true,
+  },
   {
     id: 'steamtools',
     title: 'SteamTools',
@@ -137,6 +189,16 @@ export const STARTER_RESOURCES: Omit<ResourceItem, 'ownerId' | 'createdAt' | 'up
 
 export const STARTER_VIDEOS: Omit<VideoItem, 'ownerId' | 'createdAt' | 'updatedAt'>[] = [
   {
+    id: 'vid-gta-iv-fix',
+    title: 'GTA 4 Complete Edition Not Launching Fix',
+    summary: 'Step-by-step solution for GTA IV startup crashes and missing Visual C++ / DirectX runtimes. Includes the direct Google Drive fix file above.',
+    youtubeUrl: GTA4_FIX_VIDEO_URL,
+    coverKey: 'pc-setup',
+    category: 'Troubleshooting',
+    publishedLabel: 'Solution + File',
+    featured: true,
+  },
+  {
     id: 'vid-forza-steam',
     title: 'Forza Horizon 4 & Forza Horizon 5 — Steam Guide',
     summary: 'Walkthrough videos covering Forza Horizon 4 and 5 library setup, configuration tips, and smooth gameplay.',
@@ -164,7 +226,7 @@ export const STARTER_VIDEOS: Omit<VideoItem, 'ownerId' | 'createdAt' | 'updatedA
     coverKey: 'hero-studio',
     category: 'Steam Guides',
     publishedLabel: 'GTA V Guide',
-    featured: true,
+    featured: false,
   },
   {
     id: 'vid-re7-bench',
@@ -174,16 +236,6 @@ export const STARTER_VIDEOS: Omit<VideoItem, 'ownerId' | 'createdAt' | 'updatedA
     coverKey: 'gpu-benchmark',
     category: 'Benchmarks',
     publishedLabel: 'FPS Test',
-    featured: false,
-  },
-  {
-    id: 'vid-gta-iv-fix',
-    title: 'GTA 4 Complete Edition Not Launching Fix',
-    summary: 'Step-by-step troubleshooting guide for startup issues and games refusing to open on Windows.',
-    youtubeUrl: DEFAULT_YOUTUBE_URL,
-    coverKey: 'pc-setup',
-    category: 'Troubleshooting',
-    publishedLabel: 'Game Guide',
     featured: false,
   },
   {
