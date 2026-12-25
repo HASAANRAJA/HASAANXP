@@ -1,0 +1,350 @@
+{
+  "entities": {
+    "Resource": {
+      "title": "Resource",
+      "description": "An app, tool, patch, runtime, or external link featured in a HasaanXP YouTube video.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the app, tool, or link."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 400,
+          "description": "Short explanation of what the resource does or which video step uses it."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 500,
+          "pattern": "^https?://.+",
+          "description": "Official destination URL for the resource."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Tools & Apps",
+            "Fixes & Patches",
+            "Game Guides",
+            "Drivers & Runtimes",
+            "Benchmarks"
+          ],
+          "description": "Primary resource category used for filtering."
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "Windows",
+            "Steam",
+            "Web",
+            "Cross-Platform"
+          ],
+          "description": "Target platform or storefront."
+        },
+        "videoTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional title of the YouTube video where this link was mentioned."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https?://.+",
+          "description": "Optional link to the related HasaanXP YouTube video."
+        },
+        "versionOrNote": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Short note such as Official site or Windows 10/11."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether to highlight this resource in the featured strip."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the creator who created the entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every edit."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "url",
+        "category",
+        "platform",
+        "videoTitle",
+        "videoUrl",
+        "versionOrNote",
+        "featured",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "A HasaanXP YouTube video guide or benchmark featured on the site.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Video title."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 320,
+          "description": "Brief summary of what the video covers."
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 500,
+          "pattern": "^https?://.+",
+          "description": "Direct link to the YouTube video or channel."
+        },
+        "coverKey": {
+          "type": "string",
+          "enum": [
+            "pc-setup",
+            "gpu-benchmark",
+            "controller-desk",
+            "hero-studio"
+          ],
+          "description": "Visual artwork key mapped to bundled studio photography."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Troubleshooting",
+            "Steam Guides",
+            "Benchmarks",
+            "PC Optimization"
+          ],
+          "description": "Video content series."
+        },
+        "publishedLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Short unboxed metadata label (e.g., Fix Guide, Benchmark)."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the video is highlighted at the top of the videos grid."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the creator who added the video."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every edit."
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "youtubeUrl",
+        "coverKey",
+        "category",
+        "publishedLabel",
+        "featured",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LinkRequest": {
+      "title": "LinkRequest",
+      "description": "A viewer-submitted request for a missing video link, broken URL report, or new PC gaming guide idea.",
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Short headline for the request or issue."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500,
+          "description": "Additional details, error code, or video name."
+        },
+        "requestType": {
+          "type": "string",
+          "enum": [
+            "Missing Link",
+            "Broken Link",
+            "App Suggestion",
+            "Video Idea"
+          ],
+          "description": "Type of viewer request."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Non-sensitive display name shown to the creator."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "reviewed",
+            "done"
+          ],
+          "description": "Moderation workflow status."
+        },
+        "submitterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the signed-in viewer submitting the request."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on status change."
+        }
+      },
+      "required": [
+        "topic",
+        "details",
+        "requestType",
+        "displayName",
+        "status",
+        "submitterId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin marker document managed externally in Firebase Console.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin"
+          ],
+          "description": "Admin role indicator."
+        }
+      },
+      "required": [
+        "role"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Creator channel contact and social links (Discord, Instagram DM, Email, YouTube).",
+      "type": "object",
+      "properties": {
+        "youtubeUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 500,
+          "pattern": "^https?://.+",
+          "description": "YouTube channel URL."
+        },
+        "discordUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https?://.+",
+          "description": "Optional Discord invite URL."
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^https?://.+",
+          "description": "Optional Instagram profile or DM URL."
+        },
+        "supportEmail": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Support email address shown to viewers."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest settings update."
+        }
+      },
+      "required": [
+        "youtubeUrl",
+        "discordUrl",
+        "instagramUrl",
+        "supportEmail",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/resources/{resourceId}": {
+      "schema": {
+        "$ref": "#/entities/Resource"
+      },
+      "description": "Publicly readable catalog of apps, tools, and links featured in HasaanXP videos. Writes restricted to verified admin."
+    },
+    "/videos/{videoId}": {
+      "schema": {
+        "$ref": "#/entities/Video"
+      },
+      "description": "Publicly readable list of featured HasaanXP YouTube videos. Writes restricted to verified admin."
+    },
+    "/requests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/LinkRequest"
+      },
+      "description": "Viewer link requests and broken link reports. Authenticated verified users can create and read their own; admin can read, update status, and delete."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Read-only admin authorization lookup documents."
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SiteSettings"
+      },
+      "description": "Publicly readable creator social and support link settings; writes restricted to verified admin."
+    }
+  }
+}

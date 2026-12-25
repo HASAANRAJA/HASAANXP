@@ -1,0 +1,6 @@
+{
+  "name": "HasaanXP",
+  "description": "Official link and app hub for the HasaanXP YouTube channel — every PC gaming tool, fix, runtime, and guide mentioned in videos in one clean place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,244 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'hassaanmafia@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSafeUrl(val) {
+      return val is string && val.size() <= 500 && val.matches('^https?://.+');
+    }
+
+    function isOptionalSafeUrl(val) {
+      return val is string && val.size() <= 500 && val.matches('^$|^https?://.+');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidResource(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'url', 'category', 'platform',
+          'videoTitle', 'videoUrl', 'versionOrNote', 'featured',
+          'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'description', 'url', 'category', 'platform',
+          'videoTitle', 'videoUrl', 'versionOrNote', 'featured',
+          'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.description is string && data.description.size() >= 8 && data.description.size() <= 400
+        && isSafeUrl(data.url)
+        && data.category in ['Tools & Apps', 'Fixes & Patches', 'Game Guides', 'Drivers & Runtimes', 'Benchmarks']
+        && data.platform in ['Windows', 'Steam', 'Web', 'Cross-Platform']
+        && data.videoTitle is string && data.videoTitle.size() <= 120
+        && isOptionalSafeUrl(data.videoUrl)
+        && data.versionOrNote is string && data.versionOrNote.size() <= 60
+        && data.featured is bool
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVideo(data) {
+      return data.keys().hasAll([
+          'title', 'summary', 'youtubeUrl', 'coverKey', 'category',
+          'publishedLabel', 'featured', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'summary', 'youtubeUrl', 'coverKey', 'category',
+          'publishedLabel', 'featured', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+        && data.summary is string && data.summary.size() >= 8 && data.summary.size() <= 320
+        && isSafeUrl(data.youtubeUrl)
+        && data.coverKey in ['pc-setup', 'gpu-benchmark', 'controller-desk', 'hero-studio']
+        && data.category in ['Troubleshooting', 'Steam Guides', 'Benchmarks', 'PC Optimization']
+        && data.publishedLabel is string && data.publishedLabel.size() >= 2 && data.publishedLabel.size() <= 40
+        && data.featured is bool
+        && data.ownerId is string && isValidId(data.ownerId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLinkRequest(data) {
+      return data.keys().hasAll([
+          'topic', 'details', 'requestType', 'displayName',
+          'status', 'submitterId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'topic', 'details', 'requestType', 'displayName',
+          'status', 'submitterId', 'createdAt', 'updatedAt'
+        ])
+        && data.topic is string && data.topic.size() >= 3 && data.topic.size() <= 100
+        && data.details is string && data.details.size() >= 8 && data.details.size() <= 500
+        && data.requestType in ['Missing Link', 'Broken Link', 'App Suggestion', 'Video Idea']
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.status in ['pending', 'reviewed', 'done']
+        && data.submitterId is string && isValidId(data.submitterId)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'youtubeUrl', 'discordUrl', 'instagramUrl', 'supportEmail', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'youtubeUrl', 'discordUrl', 'instagramUrl', 'supportEmail', 'updatedAt'
+        ])
+        && isSafeUrl(data.youtubeUrl)
+        && isOptionalSafeUrl(data.discordUrl)
+        && isOptionalSafeUrl(data.instagramUrl)
+        && data.supportEmail is string && data.supportEmail.size() >= 3 && data.supportEmail.size() <= 120
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Public catalog of video links & apps; writes strictly admin-only
+    match /resources/{resourceId} {
+      allow get: if isValidId(resourceId);
+      allow list: if resource.data.category in ['Tools & Apps', 'Fixes & Patches', 'Game Guides', 'Drivers & Runtimes', 'Benchmarks'];
+
+      allow create: if isAdmin()
+        && isValidId(resourceId)
+        && isValidResource(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(resourceId)
+        && isValidResource(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'url', 'category', 'platform',
+          'videoTitle', 'videoUrl', 'versionOrNote', 'featured', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(resourceId);
+    }
+
+    // Public list of featured HasaanXP YouTube videos; writes strictly admin-only
+    match /videos/{videoId} {
+      allow get: if isValidId(videoId);
+      allow list: if resource.data.category in ['Troubleshooting', 'Steam Guides', 'Benchmarks', 'PC Optimization'];
+
+      allow create: if isAdmin()
+        && isValidId(videoId)
+        && isValidVideo(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(videoId)
+        && isValidVideo(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'summary', 'youtubeUrl', 'coverKey', 'category',
+          'publishedLabel', 'featured', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(videoId);
+    }
+
+    // Viewer requests & broken link reports (no PII stored)
+    match /requests/{requestId} {
+      allow get: if isValidId(requestId)
+        && isVerifiedUser()
+        && (existing().submitterId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.submitterId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(requestId)
+        && isValidLinkRequest(incoming())
+        && incoming().submitterId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(requestId)
+        && isValidLinkRequest(incoming())
+        && incoming().submitterId == existing().submitterId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(requestId);
+    }
+
+    // Publicly readable channel support & social links; admin-only writes
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'site'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'site'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'youtubeUrl', 'discordUrl', 'instagramUrl', 'supportEmail', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Read-only admin lookup docs (managed only in Firebase Console)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Startup connection check document
+    match /test/connection {
+      allow get: if true;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

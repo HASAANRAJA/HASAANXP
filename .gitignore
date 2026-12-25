@@ -1,0 +1,22 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local & deployment caches
+.vercel/
+.firebase/
+.aistudio/
+
+# Private keys & service-account credentials
+*service-account*.json
+*credentials*.json
+*.pem
+*.key
+*.p12
+*.jks
+
