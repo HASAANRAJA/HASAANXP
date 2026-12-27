@@ -29,6 +29,40 @@ h1, h2, h3, .font-display {
   font-family: var(--font-display);
 }
 
+@keyframes announcementFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes announcementMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.announcement-fade-in {
+  animation: announcementFadeIn 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.announcement-ticker-track {
+  animation: announcementMarquee 22s linear infinite;
+  will-change: transform;
+}
+
+.announcement-ticker-viewport:hover .announcement-ticker-track,
+.announcement-ticker-viewport:active .announcement-ticker-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -37,5 +71,18 @@ h1, h2, h3, .font-display {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .announcement-ticker-track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+  .announcement-ticker-track > span:first-child {
+    padding-right: 0;
+  }
+  .announcement-ticker-clone {
+    display: none;
   }
 }

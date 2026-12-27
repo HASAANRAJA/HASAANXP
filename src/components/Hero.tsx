@@ -21,17 +21,17 @@ export function Hero({ resourceCount, videoCount, youtubeUrl, onJumpToSupport }:
         className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-blue-600/15 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-16 lg:pt-20 lg:pb-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+      <div className="relative mx-auto max-w-6xl px-6 pt-7 pb-10 lg:pt-10 lg:pb-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
           {/* Left column: Headline & primary CTA */}
           <div className="flex flex-col justify-center lg:col-span-6">
             <p className="text-sm font-medium text-blue-300/90">
               @HasaanXP · Official Resource Hub
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.35rem,4.4vw,3.85rem)] font-bold leading-[1.06] tracking-tight text-white [text-wrap:balance]">
+            <h1 className="mt-3 font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-bold leading-[1.06] tracking-tight text-white [text-wrap:balance]">
               Every app, fix, and link from my videos.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B4C4DE] lg:text-[17px]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#B4C4DE]">
               Skip hunting through old video descriptions. Grab SteamTools, Project Lightning, Lua Tools, Minecraft launchers, and reach out directly on Discord, Instagram, or Email whenever you need a hand.
             </p>
 
@@ -55,7 +55,7 @@ export function Hero({ resourceCount, videoCount, youtubeUrl, onJumpToSupport }:
 
           {/* Right column: Studio desk focal photograph with creator portrait lockup */}
           <div className="lg:col-span-6">
-            <div className="relative h-full min-h-[290px] overflow-hidden rounded-3xl border border-blue-200/15 bg-[#0B1528] shadow-[0_28px_90px_-30px_rgba(37,99,235,0.38)] lg:min-h-[390px]">
+            <div className="relative h-full min-h-[260px] overflow-hidden rounded-3xl border border-blue-200/15 bg-[#0B1528] shadow-[0_28px_90px_-30px_rgba(37,99,235,0.38)] lg:min-h-[340px]">
               <img
                 src={HERO_IMAGE}
                 alt="Dark blue PC gaming lounge setup with curved monitor and wireless controller"
@@ -101,7 +101,7 @@ export function Hero({ resourceCount, videoCount, youtubeUrl, onJumpToSupport }:
         </div>
 
         {/* Full-width 4-column unboxed summary strip */}
-        <div className="mt-14 grid grid-cols-2 gap-6 border-t border-blue-200/12 pt-8 md:grid-cols-4">
+        <div className="mt-9 grid grid-cols-2 gap-6 border-t border-blue-200/12 pt-6 md:grid-cols-4">
           <div>
             <p className="font-mono text-2xl font-medium tabular-nums text-white">
               {resourceCount}

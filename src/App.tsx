@@ -15,6 +15,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { AboutCreator } from './components/AboutCreator';
+import { AnnouncementBar } from './components/AnnouncementBar';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -232,6 +233,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-[#060B16] text-white">
+      <AnnouncementBar />
       <Header
         youtubeUrl={settings.youtubeUrl}
         onOpenStudio={() => openStudio('links')}

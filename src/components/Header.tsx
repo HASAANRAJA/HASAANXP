@@ -16,7 +16,7 @@ export function Header({ youtubeUrl, onOpenStudio }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-blue-200/10 bg-[#060B16]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-3">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
